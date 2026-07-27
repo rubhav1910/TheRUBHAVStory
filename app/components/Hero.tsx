@@ -104,7 +104,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-[#140A20] select-none"
+      className="relative min-h-screen w-full overflow-hidden bg-[#0A0510] select-none"
     >
       {/* Background Image - Clean & Without Color Tint */}
       <Image
@@ -115,13 +115,13 @@ export default function Hero() {
         className="object-cover object-[80%_center] sm:object-[75%_center] md:object-center"
       />
 
-      {/* Very Soft Gradient Behind Text Only */}
-      <div className="absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-[#140A20]/80 via-[#140A20]/30 to-transparent pointer-events-none" />
+      {/* Neutral Dark Gradient Behind Text Only */}
+      <div className="absolute inset-x-0 top-0 h-2/3 bg-gradient-to-b from-[#0A0510]/80 via-[#0A0510]/30 to-transparent pointer-events-none" />
 
       {/* Bottom Gradient Shadow for Blessings readability */}
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0A0510]/90 via-[#0A0510]/40 to-transparent pointer-events-none z-[5]" />
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0A0510]/95 via-[#0A0510]/50 to-transparent pointer-events-none z-[5]" />
 
-      {/* Falling Golden Glitters Canvas */}
+      {/* Falling Golden Glitters Canvas Layer */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none z-[6]"
@@ -137,7 +137,7 @@ export default function Hero() {
             </div>
 
             {/* Couple Names */}
-            <h1 className="font-serif leading-[1.0] text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+            <h1 className="font-serif leading-[1.0] text-[#FAF9F6] drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
               <span className="block text-4xl sm:text-5xl md:text-6xl font-light tracking-wide">
                 Ruchita
               </span>
@@ -170,7 +170,7 @@ export default function Hero() {
         <p className="font-serif italic text-[11px] sm:text-xs text-[#F3D98D] mb-1 font-light drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
           With the blessings of
         </p>
-        <div className="space-y-[2px] text-[10px] sm:text-xs text-white/95 font-light tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+        <div className="space-y-[2px] text-[10px] sm:text-xs text-[#FAF9F6]/95 font-light tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
           <p>Prabha Mathur & Late Shri Narendra Narayan Mathur</p>
           <p className="text-[9px] text-[#D4AF37]">• & •</p>
           <p>Vidhi Tandon & Vikas Tandon</p>

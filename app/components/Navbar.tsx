@@ -59,7 +59,7 @@ export default function Navbar() {
 
             ${
               scrolled
-                ? "backdrop-blur-2xl bg-[#140A20]/85 border border-[#D4AF37]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] rounded-full py-3 px-8 scale-[0.98]"
+                ? "backdrop-blur-2xl bg-[#4A0404]/85 border border-[#D4AF37]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] rounded-full py-3 px-8 scale-[0.98]"
                 : "bg-transparent"
             }
           `}
@@ -82,7 +82,7 @@ export default function Navbar() {
               />
             </div>
 
-            <h1 className="font-serif text-base sm:text-lg md:text-2xl tracking-[0.18em] text-white whitespace-nowrap font-light transition-colors duration-300 group-hover:text-[#F3D98D]">
+            <h1 className="font-serif text-base sm:text-lg md:text-2xl tracking-[0.18em] text-[#FAF9F6] whitespace-nowrap font-light transition-colors duration-300 group-hover:text-[#F3D98D]">
               THE RUBHAV STORY
             </h1>
           </a>
@@ -97,7 +97,7 @@ export default function Navbar() {
                   relative
                   text-xs lg:text-sm
                   tracking-[0.22em]
-                  text-white/90
+                  text-[#FAF9F6]/90
                   font-medium
                   transition-all
                   duration-300
@@ -136,7 +136,7 @@ export default function Navbar() {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                            d="M4 6h16M4 12h16M4 18h16"
+                d="M4 6h16M4 12h16M4 18h16"
               />
             </svg>
           </button>
@@ -150,7 +150,7 @@ export default function Navbar() {
           fixed
           inset-0
           z-[999]
-          bg-[#140A20]/95
+          bg-[#2B0202]/95
           backdrop-blur-3xl
           transition-all
           duration-500
@@ -202,7 +202,7 @@ export default function Navbar() {
                   text-2xl
                   sm:text-3xl
                   tracking-[0.2em]
-                  text-white
+                  text-[#FAF9F6]
                   transition-all
                   duration-500
                   hover:text-[#F3D98D]

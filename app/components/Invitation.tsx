@@ -41,13 +41,13 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
   return (
     <div
       className={`
-        fixed inset-0 z-[999] overflow-y-auto overflow-x-hidden bg-[#120A1F] perspective-[1200px]
+        fixed inset-0 z-[999] overflow-y-auto overflow-x-hidden bg-[#2B0202] perspective-[1200px]
         transition-opacity duration-1000 select-none
         ${cardExit ? "opacity-0 pointer-events-none" : "opacity-100"}
       `}
     >
       {/* Background Lighting & Atmosphere Glow */}
-      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#3A225C] via-[#1E1332] to-[#120A1F] pointer-events-none" />
+      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202] pointer-events-none" />
       
       {/* Breathing Ambient Glow behind the card using standard Tailwind pulses */}
       <div className="fixed top-0 left-1/2 h-[650px] w-[650px] -translate-x-1/2 rounded-full bg-[#D4AF37]/20 blur-[180px] pointer-events-none animate-pulse-slow" />
@@ -67,9 +67,9 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
         <div
           className={`
             relative w-full max-w-sm sm:max-w-md md:max-w-lg rounded-[40px] md:rounded-[50px]
-            bg-[#1A0F2E]/95 backdrop-blur-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95)]
+            bg-[#4A0404]/95 backdrop-blur-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95)]
             px-6 sm:px-8 md:px-12 py-10 md:py-14 text-center transition-all duration-1000 my-auto
-            border-[2px] border-[#D4AF37] ring-1 ring-[#D4AF37]/40 ring-offset-8 ring-offset-[#120A1F]
+            border-[2px] border-[#D4AF37] ring-1 ring-[#D4AF37]/40 ring-offset-8 ring-offset-[#2B0202]
             overflow-hidden
             ${
               cardExit
@@ -90,7 +90,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
           </div>
 
           {/* Top Arch Glow Shadow */}
-          <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-[#120A1F]/70 via-[#120A1F]/30 to-transparent pointer-events-none rounded-t-[40px] z-[5]" />
+          <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-[#2B0202]/70 via-[#2B0202]/30 to-transparent pointer-events-none rounded-t-[40px] z-[5]" />
 
           {/* Left Hanging Lantern */}
           <div className="absolute top-8 left-4 md:left-6 flex flex-col items-center pointer-events-none z-10 animate-pulse">
@@ -141,14 +141,14 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
           </p>
 
           {/* Couple Names */}
-          <h1 className="relative z-10 mt-6 md:mt-8 font-serif leading-tight text-[#F8F4ED] tracking-wide font-light">
+          <h1 className="relative z-10 mt-6 md:mt-8 font-serif leading-tight text-[#FAF9F6] tracking-wide font-light">
             <span className="block text-4xl sm:text-5xl md:text-6xl font-serif drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">Ruchita</span>
             <span className="my-2 block text-xl sm:text-2xl md:text-3xl text-[#D4AF37] font-serif drop-shadow-[0_2px_8px_rgba(212,175,55,0.5)]">&</span>
             <span className="block text-4xl sm:text-5xl md:text-6xl font-serif drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">Vaibhav</span>
           </h1>
 
           {/* Invitation Message */}
-          <p className="relative z-10 mx-auto mt-5 md:mt-6 max-w-sm px-4 text-[11px] sm:text-[13px] md:text-sm leading-relaxed text-[#F8F4ED] font-serif italic font-light drop-shadow-md">
+          <p className="relative z-10 mx-auto mt-5 md:mt-6 max-w-sm px-4 text-[11px] sm:text-[13px] md:text-sm leading-relaxed text-[#FAF9F6] font-serif italic font-light drop-shadow-md">
             request the honour of your gracious presence as we celebrate the beginning of our forever, surrounded by love, laughter and cherished memories.
           </p>
 
@@ -161,7 +161,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
           </p>
 
           {/* Location */}
-          <p className="relative z-10 mt-1 text-xs md:text-sm text-[#F8F4ED]/90 font-sans font-light drop-shadow-md">
+          <p className="relative z-10 mt-1 text-xs md:text-sm text-[#FAF9F6]/90 font-sans font-light drop-shadow-md">
             Ajmer, Rajasthan
           </p>
 
@@ -174,7 +174,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
               className="
                 group relative mt-8 md:mt-10 w-full overflow-hidden rounded-full
                 bg-gradient-to-r from-[#D4AF37] via-[#E9C46A] to-[#D4AF37]
-                py-3.5 md:py-4 text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.25em] md:tracking-[0.35em] text-[#120A1F]
+                py-3.5 md:py-4 text-[11px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.25em] md:tracking-[0.35em] text-[#2B0202]
                 shadow-[0_8px_30px_rgba(212,175,55,0.5)] transition-all duration-300
                 active:scale-95 hover:scale-[1.02] hover:shadow-[0_12px_45px_rgba(212,175,55,0.7)] cursor-pointer
                 disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation
@@ -196,7 +196,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
       <div className={`fixed inset-0 z-40 flex pointer-events-none`}>
         <div
           className={`
-            w-1/2 h-full bg-gradient-to-r from-[#120A1F] via-[#1E1332] to-[#3A225C]
+            w-1/2 h-full bg-gradient-to-r from-[#2B0202] via-[#4A0404] to-[#8B0000]
             border-r-2 sm:border-r-4 border-[#D4AF37] shadow-[20px_0_50px_rgba(0,0,0,0.9)]
             flex items-center justify-end pr-2 sm:pr-4 md:pr-10
             transition-transform duration-[1600ms] ease-[cubic-bezier(0.77,0,0.175,1)]
@@ -205,7 +205,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
         />
         <div
           className={`
-            w-1/2 h-full bg-gradient-to-l from-[#120A1F] via-[#1E1332] to-[#3A225C]
+            w-1/2 h-full bg-gradient-to-l from-[#2B0202] via-[#4A0404] to-[#8B0000]
             border-l-2 sm:border-l-4 border-[#D4AF37] shadow-[-20px_0_50px_rgba(0,0,0,0.9)]
             flex items-center justify-start pl-2 sm:pl-4 md:pl-10
             transition-transform duration-[1600ms] ease-[cubic-bezier(0.77,0,0.175,1)]
@@ -225,7 +225,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
               group relative flex flex-col items-center justify-center
               w-32 h-32 sm:w-36 sm:h-36 md:w-48 md:h-48 rounded-full
               border-2 sm:border-4 border-[#D4AF37]
-              bg-gradient-to-b from-[#3A225C] to-[#1E1332]
+              bg-gradient-to-b from-[#8B0000] to-[#4A0404]
               shadow-[0_0_70px_rgba(212,175,55,0.7)]
               hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer
               touch-manipulation

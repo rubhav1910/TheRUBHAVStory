@@ -82,8 +82,8 @@ export default function Celebrations() {
         this.size = Math.random() * 2 + 1;
         this.decay = Math.random() * 0.012 + 0.006;
 
-        // Royal Champagne & Antique Gold Glow Colors
-        const colors = ["#D4AF37", "#E9C46A", "#FFE89C", "#FFFFFF", "#F3D98D"];
+        // Royal Champagne, Antique Gold & Bright Red Glow Colors
+        const colors = ["#D4AF37", "#E9C46A", "#FFE89C", "#FFFFFF", "#FF3B3B"];
         this.color = colors[Math.floor(Math.random() * colors.length)];
       }
 
@@ -151,19 +151,19 @@ export default function Celebrations() {
     <FadeUp delay={0.2}>
       <section
         id="celebrations"
-        className="relative overflow-hidden py-24 bg-[#140A20] text-white select-none"
+        className="relative overflow-hidden py-24 bg-[#4A0404] text-[#FAF9F6] select-none"
       >
-        {/* Fireworks Canvas Layer */}
+        {/* Royal Red Vibrant Glows */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none" />
+
+        {/* Fireworks Canvas Layer - Moved above content with z-30 & pointer-events-none so it doesn't block clicks */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full pointer-events-none z-10"
+          className="absolute inset-0 w-full h-full pointer-events-none z-30"
         />
 
-        {/* Deep Velvet Royal Glows */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#321C54] via-[#140A20] to-[#0A0510]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/15 blur-[170px] pointer-events-none" />
-
-        <div className="relative z-20 mx-auto max-w-4xl px-6">
+        <div className="relative z-25 mx-auto max-w-4xl px-6">
           {/* Section Heading */}
           <div className="text-center mb-16">
             <span className="text-[#D4AF37] text-xl tracking-[0.4em] drop-shadow">
@@ -172,7 +172,7 @@ export default function Celebrations() {
             <p className="uppercase tracking-[0.5em] text-xs md:text-sm text-[#F3D98D] mt-3 font-medium">
               Wedding Itinerary
             </p>
-            <h2 className="mt-4 font-serif text-4xl md:text-6xl text-white tracking-wide drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
+            <h2 className="mt-4 font-serif text-4xl md:text-6xl text-[#FAF9F6] tracking-wide drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
               The Celebration Awaits
             </h2>
             <div className="mx-auto mt-6 flex items-center justify-center gap-4">
@@ -183,18 +183,18 @@ export default function Celebrations() {
           </div>
 
           {/* Royal Palace Scroll Container */}
-          <div className="relative rounded-[40px] border border-[#D4AF37]/40 bg-white/[0.02] backdrop-blur-3xl p-6 sm:p-10 md:p-14 shadow-[0_35px_120px_rgba(0,0,0,0.7)]">
+          <div className="relative rounded-[40px] border border-[#D4AF37]/40 bg-[#610808]/70 backdrop-blur-3xl p-6 sm:p-10 md:p-14 shadow-[0_35px_120px_rgba(0,0,0,0.7)] z-20">
             {/* Luxury Royal Corners */}
-            <span className="absolute top-5 left-5 text-[#D4AF37]/50 text-2xl font-serif">
+            <span className="absolute top-5 left-5 text-[#D4AF37]/60 text-2xl font-serif">
               ❦
             </span>
-            <span className="absolute top-5 right-5 text-[#D4AF37]/50 text-2xl font-serif rotate-90">
+            <span className="absolute top-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-90">
               ❦
             </span>
-            <span className="absolute bottom-5 left-5 text-[#D4AF37]/50 text-2xl font-serif -rotate-90">
+            <span className="absolute bottom-5 left-5 text-[#D4AF37]/60 text-2xl font-serif -rotate-90">
               ❦
             </span>
-            <span className="absolute bottom-5 right-5 text-[#D4AF37]/50 text-2xl font-serif rotate-180">
+            <span className="absolute bottom-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-180">
               ❦
             </span>
 
@@ -204,7 +204,7 @@ export default function Celebrations() {
                 <span className="inline-block px-6 py-1.5 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#F3D98D] uppercase tracking-[0.35em] text-xs font-semibold shadow-[0_0_20px_rgba(212,175,55,0.2)]">
                   24 January 2027
                 </span>
-                <h3 className="mt-3 font-serif text-3xl md:text-4xl text-white tracking-wide">
+                <h3 className="mt-3 font-serif text-3xl md:text-4xl text-[#FAF9F6] tracking-wide">
                   Day One
                 </h3>
               </div>
@@ -224,18 +224,18 @@ export default function Celebrations() {
                       gap-4
                       rounded-2xl
                       border
-                      border-white/10
+                      border-[#D4AF37]/30
                       bg-gradient-to-r
-                      from-white/[0.06]
-                      to-white/[0.02]
+                      from-white/[0.08]
+                      to-white/[0.03]
                       p-5
                       md:px-8
                       md:py-6
                       transition-all
                       duration-500
                       hover:border-[#D4AF37]
-                      hover:bg-white/[0.09]
-                      hover:shadow-[0_15px_40px_rgba(212,175,55,0.2)]
+                      hover:bg-white/[0.12]
+                      hover:shadow-[0_15px_40px_rgba(212,175,55,0.25)]
                       hover:-translate-y-1
                     "
                   >
@@ -243,11 +243,11 @@ export default function Celebrations() {
                       <span className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#F3D98D] font-bold mb-1">
                         ✦ {event.time}
                       </span>
-                      <h4 className="font-serif text-2xl md:text-3xl text-white tracking-wide group-hover:text-[#F9E29C] transition-colors">
+                      <h4 className="font-serif text-2xl md:text-3xl text-[#FAF9F6] tracking-wide group-hover:text-[#F9E29C] transition-colors">
                         {event.title}
                       </h4>
                     </div>
-                    <p className="text-xs sm:text-sm text-white/70 font-light sm:text-right max-w-[260px] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#FAF9F6]/90 font-light sm:text-right max-w-[260px] leading-relaxed">
                       {event.desc}
                     </p>
                   </div>
@@ -270,7 +270,7 @@ export default function Celebrations() {
                 <span className="inline-block px-6 py-1.5 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#F3D98D] uppercase tracking-[0.35em] text-xs font-semibold shadow-[0_0_20px_rgba(212,175,55,0.2)]">
                   25 January 2027
                 </span>
-                <h3 className="mt-3 font-serif text-3xl md:text-4xl text-white tracking-wide">
+                <h3 className="mt-3 font-serif text-3xl md:text-4xl text-[#FAF9F6] tracking-wide">
                   Wedding Day
                 </h3>
               </div>
@@ -290,18 +290,18 @@ export default function Celebrations() {
                       gap-4
                       rounded-2xl
                       border
-                      border-white/10
+                      border-[#D4AF37]/30
                       bg-gradient-to-r
-                      from-white/[0.06]
-                      to-white/[0.02]
+                      from-white/[0.08]
+                      to-white/[0.03]
                       p-5
                       md:px-8
                       md:py-6
                       transition-all
                       duration-500
                       hover:border-[#D4AF37]
-                      hover:bg-white/[0.09]
-                      hover:shadow-[0_15px_40px_rgba(212,175,55,0.2)]
+                      hover:bg-white/[0.12]
+                      hover:shadow-[0_15px_40px_rgba(212,175,55,0.25)]
                       hover:-translate-y-1
                     "
                   >
@@ -309,11 +309,11 @@ export default function Celebrations() {
                       <span className="inline-block text-[11px] uppercase tracking-[0.3em] text-[#F3D98D] font-bold mb-1">
                         ✦ {event.time}
                       </span>
-                      <h4 className="font-serif text-2xl md:text-3xl text-white tracking-wide group-hover:text-[#F9E29C] transition-colors">
+                      <h4 className="font-serif text-2xl md:text-3xl text-[#FAF9F6] tracking-wide group-hover:text-[#F9E29C] transition-colors">
                         {event.title}
                       </h4>
                     </div>
-                    <p className="text-xs sm:text-sm text-white/70 font-light sm:text-right max-w-[260px] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#FAF9F6]/90 font-light sm:text-right max-w-[260px] leading-relaxed">
                       {event.desc}
                     </p>
                   </div>

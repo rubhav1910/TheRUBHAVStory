@@ -46,7 +46,6 @@ export default function Venue() {
         this.angle = Math.random() * 360;
         this.spin = (Math.random() - 0.5) * 0.02;
 
-        // Royal Plum Matching Petals & Champagne Gold
         const colors = ["#D4AF37", "#E9C46A", "#E8B4B8", "#F3D98D", "#D8A7B1"];
         this.color = colors[Math.floor(Math.random() * colors.length)];
         this.alpha = Math.random() * 0.7 + 0.3;
@@ -102,7 +101,7 @@ export default function Venue() {
     <FadeUp delay={0.3}>
       <section
         id="venue"
-        className="relative overflow-hidden py-24 bg-[#120A1F] text-[#F8F4ED] select-none"
+        className="relative overflow-hidden py-24 bg-[#3D0C0C] text-[#FAF9F6] select-none"
       >
         {/* Falling Petals Canvas Layer */}
         <canvas
@@ -110,9 +109,9 @@ export default function Venue() {
           className="absolute inset-0 w-full h-full pointer-events-none z-10"
         />
 
-        {/* Royal Plum Radial Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#3A225C]/50 via-[#1E1332] to-[#120A1F] pointer-events-none" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/15 blur-[170px] pointer-events-none" />
+        {/* Royal Red Radial Glow */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#991B1B]/60 via-[#6B1212] to-[#3D0C0C] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none" />
 
         <div className="relative z-20 mx-auto max-w-7xl px-6">
           {/* Heading */}
@@ -121,24 +120,24 @@ export default function Venue() {
               ✦ ❦ ✦
             </span>
 
-            <p className="mt-3 uppercase tracking-[0.5em] text-xs sm:text-sm text-[#E9C46A] font-medium">
+            <p className="mt-3 uppercase tracking-[0.5em] text-xs sm:text-sm text-[#E9C46A] font-medium drop-shadow-md">
               Venue
             </p>
 
-            <h2 className="mt-4 font-serif text-4xl md:text-6xl text-[#F8F4ED] tracking-wide font-light drop-shadow-md">
+            <h2 className="mt-4 font-serif text-4xl md:text-6xl text-[#FAF9F6] tracking-wide font-light drop-shadow-md">
               Join Us In Ajmer
             </h2>
 
             <div className="mx-auto mt-6 flex items-center justify-center gap-4">
-              <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
+              <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#D4AF37]/70" />
               <span className="text-[#D4AF37] text-xs">◆</span>
-              <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
+              <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#D4AF37]/70" />
             </div>
           </div>
 
           <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
             {/* Image Container with Royal Border */}
-            <div className="relative overflow-hidden rounded-[40px] border border-[#D4AF37]/40 ring-1 ring-[#D4AF37]/20 shadow-[0_25px_60px_rgba(0,0,0,0.6)] group">
+            <div className="relative overflow-hidden rounded-[40px] border border-[#D4AF37]/50 ring-1 ring-[#D4AF37]/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] group">
               <Image
                 src="/Images/venue.jpg"
                 alt="Ajmer Bagh"
@@ -148,45 +147,45 @@ export default function Venue() {
               />
 
               {/* Corner Motifs on Image */}
-              <span className="absolute top-4 left-4 text-[#D4AF37]/80 text-2xl font-serif pointer-events-none">
+              <span className="absolute top-4 left-4 text-[#D4AF37] text-2xl font-serif pointer-events-none">
                 ❦
               </span>
-              <span className="absolute top-4 right-4 text-[#D4AF37]/80 text-2xl font-serif rotate-90 pointer-events-none">
+              <span className="absolute top-4 right-4 text-[#D4AF37] text-2xl font-serif rotate-90 pointer-events-none">
                 ❦
               </span>
-              <span className="absolute bottom-4 left-4 text-[#D4AF37]/80 text-2xl font-serif -rotate-90 pointer-events-none">
+              <span className="absolute bottom-4 left-4 text-[#D4AF37] text-2xl font-serif -rotate-90 pointer-events-none">
                 ❦
               </span>
-              <span className="absolute bottom-4 right-4 text-[#D4AF37]/80 text-2xl font-serif rotate-180 pointer-events-none">
+              <span className="absolute bottom-4 right-4 text-[#D4AF37] text-2xl font-serif rotate-180 pointer-events-none">
                 ❦
               </span>
             </div>
 
-            {/* Glassmorphic Royal Plum Card */}
-            <div className="relative rounded-[40px] border border-[#D4AF37]/40 bg-[#1A0F2E]/80 backdrop-blur-2xl p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.6)] ring-1 ring-[#D4AF37]/20">
+            {/* Glassmorphic Royal Red Card */}
+            <div className="relative rounded-[40px] border border-[#D4AF37]/50 bg-[#6B1212]/80 backdrop-blur-2xl p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.7)] ring-1 ring-[#D4AF37]/30">
               {/* Corner Motifs */}
-              <span className="absolute top-5 left-5 text-[#D4AF37]/60 text-2xl font-serif">
+              <span className="absolute top-5 left-5 text-[#D4AF37]/70 text-2xl font-serif">
                 ❦
               </span>
-              <span className="absolute top-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-90">
+              <span className="absolute top-5 right-5 text-[#D4AF37]/70 text-2xl font-serif rotate-90">
                 ❦
               </span>
-              <span className="absolute bottom-5 left-5 text-[#D4AF37]/60 text-2xl font-serif -rotate-90">
+              <span className="absolute bottom-5 left-5 text-[#D4AF37]/70 text-2xl font-serif -rotate-90">
                 ❦
               </span>
-              <span className="absolute bottom-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-180">
+              <span className="absolute bottom-5 right-5 text-[#D4AF37]/70 text-2xl font-serif rotate-180">
                 ❦
               </span>
 
-              <p className="uppercase tracking-[0.35em] text-xs sm:text-sm text-[#E9C46A] font-medium">
+              <p className="uppercase tracking-[0.35em] text-xs sm:text-sm text-[#E9C46A] font-medium drop-shadow-md">
                 Wedding Venue
               </p>
 
-              <h3 className="mt-3 font-serif text-4xl sm:text-5xl text-[#F8F4ED] font-light tracking-wide">
+              <h3 className="mt-3 font-serif text-4xl sm:text-5xl text-[#FAF9F6] font-light tracking-wide drop-shadow-md">
                 Ajmer Bagh
               </h3>
 
-              <p className="mt-6 font-serif text-base sm:text-lg text-[#F8F4ED]/85 leading-relaxed font-light italic">
+              <p className="mt-6 font-serif text-base sm:text-lg text-[#FAF9F6]/95 leading-relaxed font-light italic drop-shadow-md">
                 We warmly invite you to celebrate our wedding amidst the elegance
                 of Ajmer Bagh, where every corner will be filled with love,
                 laughter and unforgettable memories.
@@ -197,10 +196,10 @@ export default function Venue() {
                 <div className="flex items-start gap-4">
                   <span className="text-xl text-[#D4AF37]">📍</span>
                   <div>
-                    <p className="font-serif text-lg text-[#E9C46A] font-medium">
+                    <p className="font-serif text-lg text-[#E9C46A] font-medium drop-shadow-md">
                       Location
                     </p>
-                    <p className="font-sans text-sm sm:text-base text-[#F8F4ED]/80 font-light">
+                    <p className="font-sans text-sm sm:text-base text-[#FAF9F6]/90 font-light">
                       Ajmer Bagh, Ajmer, Rajasthan
                     </p>
                   </div>
@@ -210,10 +209,10 @@ export default function Venue() {
                 <div className="flex items-start gap-4">
                   <span className="text-xl text-[#D4AF37]">🗓️</span>
                   <div>
-                    <p className="font-serif text-lg text-[#E9C46A] font-medium">
+                    <p className="font-serif text-lg text-[#E9C46A] font-medium drop-shadow-md">
                       Wedding Dates
                     </p>
-                    <p className="font-sans text-sm sm:text-base text-[#F8F4ED]/80 font-light">
+                    <p className="font-sans text-sm sm:text-base text-[#FAF9F6]/90 font-light">
                       24 & 25 January 2027
                     </p>
                   </div>
@@ -234,20 +233,22 @@ export default function Venue() {
                   rounded-full
                   bg-gradient-to-r
                   from-[#D4AF37]
-                  to-[#E9C46A]
+                  via-[#E9C46A]
+                  to-[#D4AF37]
                   px-8
                   py-4
                   font-sans
                   text-xs sm:text-sm
                   uppercase
                   tracking-widest
-                  font-semibold
-                  text-[#120A1F]
-                  shadow-[0_0_20px_rgba(212,175,55,0.3)]
+                  font-bold
+                  text-[#3D0C0C]
+                  shadow-[0_0_20px_rgba(212,175,55,0.5)]
                   transition-all
                   duration-300
                   hover:scale-105
-                  hover:shadow-[0_0_35px_rgba(212,175,55,0.6)]
+                  hover:shadow-[0_0_35px_rgba(212,175,55,0.8)]
+                  cursor-pointer
                 "
               >
                 📍 Open in Google Maps

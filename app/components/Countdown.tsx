@@ -33,7 +33,7 @@ export default function Countdown() {
     return () => clearInterval(interval);
   }, []);
 
-  // Sparkling Stars / Glitters Canvas Animation
+  // Sparkling Stars / Glitters Canvas Animation (In Foreground)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -73,7 +73,6 @@ export default function Countdown() {
       }
 
       update() {
-        // Twinkle fading effect
         this.opacity += this.twinkleSpeed;
         if (this.opacity > 1 || this.opacity < 0.1) {
           this.twinkleSpeed = -this.twinkleSpeed;
@@ -85,7 +84,7 @@ export default function Countdown() {
         context.globalAlpha = Math.max(0, Math.min(1, this.opacity));
         context.fillStyle = this.color;
         context.shadowColor = '#D4AF37';
-        context.shadowBlur = 10; // Glowing sparkling effect
+        context.shadowBlur = 10;
 
         context.beginPath();
         context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -116,15 +115,15 @@ export default function Countdown() {
   }, []);
 
   return (
-    <section id="countdown" className="relative overflow-hidden py-16 md:py-20 bg-[#140A20] text-center border-y border-[#D4AF37]/30 select-none">
-      {/* Background Radial Velvet Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#3A225C]/50 via-[#1E1332] to-[#120A1F] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-[350px] rounded-full bg-[#D4AF37]/10 blur-[130px] pointer-events-none" />
+    <section id="countdown" className="relative overflow-hidden py-16 md:py-20 bg-[#4A0404] text-center border-y border-[#D4AF37]/30 select-none">
+      {/* Background Royal Red Radial Glows */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-[350px] rounded-full bg-[#D4AF37]/20 blur-[130px] pointer-events-none" />
 
-      {/* Sparkling Stars Canvas Layer */}
+      {/* Sparkling Stars Canvas Layer in Foreground (z-30) */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-10"
+        className="absolute inset-0 w-full h-full pointer-events-none z-30"
       />
 
       <div className="relative z-20 max-w-4xl mx-auto px-4">
@@ -136,17 +135,17 @@ export default function Countdown() {
         </div>
 
         {/* Section Title */}
-        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light text-[#F8F4ED] mb-2 tracking-wide drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
+        <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-light text-[#FAF9F6] mb-2 tracking-wide drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
           Counting Down To Forever
         </h2>
 
         {/* Date */}
-        <p className="font-sans text-xs md:text-sm uppercase tracking-[0.3em] md:tracking-[0.4em] text-[#E9C46A] mb-8 md:mb-10 font-medium drop-shadow-md">
+        <p className="font-sans text-xs md:text-sm uppercase tracking-[0.3em] md:tracking-[0.4em] text-[#F3D98D] mb-8 md:mb-10 font-medium drop-shadow-md">
           24 • 25 January 2027
         </p>
 
         {/* Countdown Grid */}
-        <div className="grid grid-cols-4 max-w-xl mx-auto gap-2.5 sm:gap-4 md:gap-6 px-1 sm:px-2">
+        <div className="grid grid-cols-4 max-w-xl mx-auto gap-2.5 sm:gap-4 md:gap-6 px-1 sm:px-2 z-20 relative">
           {[
             { label: 'Days', value: timeLeft.days },
             { label: 'Hours', value: timeLeft.hours },
@@ -155,12 +154,12 @@ export default function Countdown() {
           ].map((item, index) => (
             <div
               key={index}
-              className="relative group bg-[#1A0F2E]/70 backdrop-blur-2xl p-3 sm:p-4 md:p-6 rounded-2xl md:rounded-3xl border border-[#D4AF37]/40 ring-1 ring-[#D4AF37]/20 shadow-[0_10px_30px_rgba(0,0,0,0.7)] transition-all duration-300 hover:border-[#D4AF37]/80 hover:shadow-[0_15px_40px_rgba(212,175,55,0.25)] hover:-translate-y-0.5"
+              className="relative group bg-[#610808]/70 backdrop-blur-2xl p-3 sm:p-4 md:p-6 rounded-2xl md:rounded-3xl border border-[#D4AF37]/40 ring-1 ring-[#D4AF37]/20 shadow-[0_10px_30px_rgba(0,0,0,0.7)] transition-all duration-300 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.25)] hover:-translate-y-0.5"
             >
-              <span className="font-serif text-2xl sm:text-3xl md:text-5xl font-light text-[#F8F4ED] block tracking-wider drop-shadow-md">
+              <span className="font-serif text-2xl sm:text-3xl md:text-5xl font-light text-[#FAF9F6] block tracking-wider drop-shadow-md">
                 {mounted ? String(item.value).padStart(2, '0') : '00'}
               </span>
-              <span className="font-sans text-[9px] sm:text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.25em] text-[#E9C46A] font-medium mt-1 md:mt-2 block">
+              <span className="font-sans text-[9px] sm:text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.25em] text-[#F3D98D] font-medium mt-1 md:mt-2 block">
                 {item.label}
               </span>
             </div>

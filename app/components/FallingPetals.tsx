@@ -23,7 +23,7 @@ export default function FallingPetals() {
 
     window.addEventListener('resize', handleResize);
 
-    // Petal & Sparkle Particle Class
+    // Red Rose Petals & Gold Accents Particle Class
     class Petal {
       x: number;
       y: number;
@@ -38,16 +38,23 @@ export default function FallingPetals() {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * -height;
-        this.size = Math.random() * 5 + 3;
-        this.speedY = Math.random() * 1.2 + 0.5;
-        this.speedX = Math.sin(Math.random() * Math.PI) * 0.5;
+        this.size = Math.random() * 6 + 4;
+        this.speedY = Math.random() * 1.2 + 0.6;
+        this.speedX = Math.sin(Math.random() * Math.PI) * 0.6;
         this.angle = Math.random() * 360;
-        this.spin = (Math.random() - 0.5) * 0.02;
+        this.spin = (Math.random() - 0.5) * 0.025;
         
-        // Royal Rose Pink & Soft Gold Tones
-        const colors = ['#D4AF37', '#E9C46A', '#E8B4B8', '#F3D98D', '#F8E1E7'];
+        // Rich Red Rose Petals & Warm Gold Tones
+        const colors = [
+          '#E53935', // Vibrant Rose Red
+          '#D32F2F', // Deep Red
+          '#C62828', // Crimson Red
+          '#FF5252', // Bright Red Accent
+          '#D4AF37', // Royal Gold
+          '#FFCDD2'  // Soft Rose Highlight
+        ];
         this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.alpha = Math.random() * 0.7 + 0.3;
+        this.alpha = Math.random() * 0.75 + 0.3;
       }
 
       update() {
@@ -56,7 +63,7 @@ export default function FallingPetals() {
         this.angle += this.spin;
 
         if (this.y > height) {
-          this.y = -20;
+          this.y = -25;
           this.x = Math.random() * width;
         }
       }
@@ -68,15 +75,15 @@ export default function FallingPetals() {
         context.globalAlpha = this.alpha;
         context.fillStyle = this.color;
         
-        // Draw Soft Petal / Sparkle Oval
+        // Draw Realistic Rose Petal Oval Shape
         context.beginPath();
-        context.ellipse(0, 0, this.size, this.size * 1.8, Math.PI / 4, 0, 2 * Math.PI);
+        context.ellipse(0, 0, this.size, this.size * 1.6, Math.PI / 4, 0, 2 * Math.PI);
         context.fill();
         context.restore();
       }
     }
 
-    const petalsCount = 35;
+    const petalsCount = 40;
     const petals: Petal[] = Array.from({ length: petalsCount }, () => new Petal());
 
     const render = () => {
