@@ -29,7 +29,7 @@ export default function Gallery() {
   const [index, setIndex] = useState(-1);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Magical Golden Sparkle Particles Canvas Animation (In Foreground)
+  // Enhanced Magical Golden Sparkle Particles Canvas Animation (In Foreground)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -61,11 +61,11 @@ export default function Gallery() {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5; // Slow floating drift
-        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.size = Math.random() * 2.8 + 0.8; // Slightly larger particles
+        this.speedY = (Math.random() - 0.5) * 0.9; // Slightly increased speed
+        this.speedX = (Math.random() - 0.5) * 0.9;
         this.opacity = Math.random();
-        this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+        this.twinkleSpeed = Math.random() * 0.04 + 0.015;
 
         // Champagne & Antique Gold Glow Colors
         const colors = ["#D4AF37", "#F3D98D", "#FFF0BE", "#E9C46A", "#FFFFFF"];
@@ -94,7 +94,7 @@ export default function Gallery() {
         context.globalAlpha = Math.max(0, Math.min(1, this.opacity));
         context.fillStyle = this.color;
         context.shadowColor = "#D4AF37";
-        context.shadowBlur = 10; // Magical bloom glow
+        context.shadowBlur = 12; // Enhanced magical bloom glow
 
         context.beginPath();
         context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -103,7 +103,8 @@ export default function Gallery() {
       }
     }
 
-    const sparkles: Sparkle[] = Array.from({ length: 40 }, () => new Sparkle());
+    // Increased particle count for a richer effect
+    const sparkles: Sparkle[] = Array.from({ length: 65 }, () => new Sparkle());
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);

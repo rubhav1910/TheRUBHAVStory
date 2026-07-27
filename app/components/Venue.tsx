@@ -101,17 +101,17 @@ export default function Venue() {
     <FadeUp delay={0.3}>
       <section
         id="venue"
-        className="relative overflow-hidden py-24 bg-[#3D0C0C] text-[#FAF9F6] select-none"
+        className="relative overflow-hidden py-24 bg-[#4A0404] text-[#FAF9F6] select-none"
       >
-        {/* Falling Petals Canvas Layer */}
+        {/* Celebration Matched Royal Red Vibrant Glows */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none" />
+
+        {/* Falling Petals Canvas Layer - Moved to Foreground (z-30) */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 w-full h-full pointer-events-none z-10"
+          className="absolute inset-0 w-full h-full pointer-events-none z-30"
         />
-
-        {/* Royal Red Radial Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#991B1B]/60 via-[#6B1212] to-[#3D0C0C] pointer-events-none" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none" />
 
         <div className="relative z-20 mx-auto max-w-7xl px-6">
           {/* Heading */}
@@ -120,7 +120,7 @@ export default function Venue() {
               ✦ ❦ ✦
             </span>
 
-            <p className="mt-3 uppercase tracking-[0.5em] text-xs sm:text-sm text-[#E9C46A] font-medium drop-shadow-md">
+            <p className="mt-3 uppercase tracking-[0.5em] text-xs sm:text-sm text-[#F3D98D] font-medium drop-shadow-md">
               Venue
             </p>
 
@@ -129,15 +129,15 @@ export default function Venue() {
             </h2>
 
             <div className="mx-auto mt-6 flex items-center justify-center gap-4">
-              <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#D4AF37]/70" />
+              <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
               <span className="text-[#D4AF37] text-xs">◆</span>
-              <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#D4AF37]/70" />
+              <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
             </div>
           </div>
 
           <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
             {/* Image Container with Royal Border */}
-            <div className="relative overflow-hidden rounded-[40px] border border-[#D4AF37]/50 ring-1 ring-[#D4AF37]/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] group">
+            <div className="relative overflow-hidden rounded-[40px] border border-[#D4AF37]/40 bg-[#610808]/70 backdrop-blur-3xl shadow-[0_35px_120px_rgba(0,0,0,0.7)] group">
               <Image
                 src="/Images/venue.jpg"
                 alt="Ajmer Bagh"
@@ -147,37 +147,37 @@ export default function Venue() {
               />
 
               {/* Corner Motifs on Image */}
-              <span className="absolute top-4 left-4 text-[#D4AF37] text-2xl font-serif pointer-events-none">
+              <span className="absolute top-4 left-4 text-[#D4AF37]/70 text-2xl font-serif pointer-events-none">
                 ❦
               </span>
-              <span className="absolute top-4 right-4 text-[#D4AF37] text-2xl font-serif rotate-90 pointer-events-none">
+              <span className="absolute top-4 right-4 text-[#D4AF37]/70 text-2xl font-serif rotate-90 pointer-events-none">
                 ❦
               </span>
-              <span className="absolute bottom-4 left-4 text-[#D4AF37] text-2xl font-serif -rotate-90 pointer-events-none">
+              <span className="absolute bottom-4 left-4 text-[#D4AF37]/70 text-2xl font-serif -rotate-90 pointer-events-none">
                 ❦
               </span>
-              <span className="absolute bottom-4 right-4 text-[#D4AF37] text-2xl font-serif rotate-180 pointer-events-none">
+              <span className="absolute bottom-4 right-4 text-[#D4AF37]/70 text-2xl font-serif rotate-180 pointer-events-none">
                 ❦
               </span>
             </div>
 
             {/* Glassmorphic Royal Red Card */}
-            <div className="relative rounded-[40px] border border-[#D4AF37]/50 bg-[#6B1212]/80 backdrop-blur-2xl p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.7)] ring-1 ring-[#D4AF37]/30">
+            <div className="relative rounded-[40px] border border-[#D4AF37]/40 bg-[#610808]/70 backdrop-blur-3xl p-8 sm:p-12 shadow-[0_35px_120px_rgba(0,0,0,0.7)]">
               {/* Corner Motifs */}
-              <span className="absolute top-5 left-5 text-[#D4AF37]/70 text-2xl font-serif">
+              <span className="absolute top-5 left-5 text-[#D4AF37]/60 text-2xl font-serif">
                 ❦
               </span>
-              <span className="absolute top-5 right-5 text-[#D4AF37]/70 text-2xl font-serif rotate-90">
+              <span className="absolute top-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-90">
                 ❦
               </span>
-              <span className="absolute bottom-5 left-5 text-[#D4AF37]/70 text-2xl font-serif -rotate-90">
+              <span className="absolute bottom-5 left-5 text-[#D4AF37]/60 text-2xl font-serif -rotate-90">
                 ❦
               </span>
-              <span className="absolute bottom-5 right-5 text-[#D4AF37]/70 text-2xl font-serif rotate-180">
+              <span className="absolute bottom-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-180">
                 ❦
               </span>
 
-              <p className="uppercase tracking-[0.35em] text-xs sm:text-sm text-[#E9C46A] font-medium drop-shadow-md">
+              <p className="uppercase tracking-[0.35em] text-xs sm:text-sm text-[#F3D98D] font-medium drop-shadow-md">
                 Wedding Venue
               </p>
 
@@ -196,7 +196,7 @@ export default function Venue() {
                 <div className="flex items-start gap-4">
                   <span className="text-xl text-[#D4AF37]">📍</span>
                   <div>
-                    <p className="font-serif text-lg text-[#E9C46A] font-medium drop-shadow-md">
+                    <p className="font-serif text-lg text-[#F3D98D] font-medium drop-shadow-md">
                       Location
                     </p>
                     <p className="font-sans text-sm sm:text-base text-[#FAF9F6]/90 font-light">
@@ -209,7 +209,7 @@ export default function Venue() {
                 <div className="flex items-start gap-4">
                   <span className="text-xl text-[#D4AF37]">🗓️</span>
                   <div>
-                    <p className="font-serif text-lg text-[#E9C46A] font-medium drop-shadow-md">
+                    <p className="font-serif text-lg text-[#F3D98D] font-medium drop-shadow-md">
                       Wedding Dates
                     </p>
                     <p className="font-sans text-sm sm:text-base text-[#FAF9F6]/90 font-light">
@@ -242,7 +242,7 @@ export default function Venue() {
                   uppercase
                   tracking-widest
                   font-bold
-                  text-[#3D0C0C]
+                  text-[#4A0404]
                   shadow-[0_0_20px_rgba(212,175,55,0.5)]
                   transition-all
                   duration-300
