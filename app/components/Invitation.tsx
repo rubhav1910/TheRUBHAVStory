@@ -3,9 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 
-// Pre-define sparkle animation keyframes for Tailwind config (optional but clean)
-// If you don't add this to tailwind.config.ts, the code below will just blink simpler.
-
 export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any }) {
   const [gateOpen, setGateOpen] = useState(false);
   const [cardExit, setCardExit] = useState(false);
@@ -49,10 +46,10 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
       {/* Background Lighting & Atmosphere Glow */}
       <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202] pointer-events-none" />
       
-      {/* Breathing Ambient Glow behind the card using standard Tailwind pulses */}
-      <div className="fixed top-0 left-1/2 h-[650px] w-[650px] -translate-x-1/2 rounded-full bg-[#D4AF37]/20 blur-[180px] pointer-events-none animate-pulse-slow" />
+      {/* Breathing Ambient Glow */}
+      <div className="fixed top-0 left-1/2 h-[650px] w-[650px] -translate-x-1/2 rounded-full bg-[#D4AF37]/20 blur-[180px] pointer-events-none animate-pulse" />
 
-      {/* Floating Magic Lights & Sparkles (Using Tailwind's animate-ping/animate-pulse) */}
+      {/* Floating Magic Lights & Sparkles */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[15%] left-[20%] text-[#FFE89C] text-xs animate-pulse">✦</div>
         <div className="absolute top-[25%] right-[22%] text-[#D4AF37] text-sm animate-ping">✨</div>
@@ -70,7 +67,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
             bg-[#4A0404]/95 backdrop-blur-2xl shadow-[0_25px_90px_rgba(0,0,0,0.95)]
             px-6 sm:px-8 md:px-12 py-10 md:py-14 text-center transition-all duration-1000 my-auto
             border-[2px] border-[#D4AF37] ring-1 ring-[#D4AF37]/40 ring-offset-8 ring-offset-[#2B0202]
-            overflow-hidden
+            overflow-hidden will-change-[transform,opacity]
             ${
               cardExit
                 ? "scale-125 opacity-0"
@@ -125,7 +122,7 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
               width={150}
               height={150}
               priority
-              className="w-[60px] sm:w-[75px] md:w-[95px] h-auto object-contain drop-shadow-[0_0_20px_rgba(212,175,55,0.7)]"
+              className="w-[60px] sm:w-[75px] md:w-[95px] h-auto object-contain drop-shadow-[0_0_20px_rgba(212,175,55,0.7)] animate-[bounce_4s_ease-in-out_infinite]"
             />
           </div>
 
@@ -214,9 +211,13 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
         />
       </div>
 
-      {/* CENTER ROYAL LOCK BUTTON OVERLAY */}
+      {/* CENTER ROYAL LOCK BUTTON OVERLAY WITH ENHANCED ANIMATION */}
       {!gateOpen && (
         <div className="fixed inset-0 flex items-center justify-center z-[100] pointer-events-auto">
+          {/* Outer Ring Radiating Waves */}
+          <div className="absolute w-44 h-44 sm:w-52 sm:h-52 md:w-64 md:h-64 rounded-full border border-[#D4AF37]/40 animate-ping pointer-events-none duration-[2000ms]" />
+          <div className="absolute w-36 h-36 sm:w-44 sm:h-44 md:w-56 md:h-56 rounded-full border border-[#D4AF37]/60 animate-pulse pointer-events-none" />
+
           <button
             onClick={handleGateOpen}
             onTouchStart={handleGateOpen}
@@ -228,14 +229,17 @@ export default function Invitation({ onEnterWebsite }: { onEnterWebsite?: any })
               bg-gradient-to-b from-[#8B0000] to-[#4A0404]
               shadow-[0_0_70px_rgba(212,175,55,0.7)]
               hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer
-              touch-manipulation
+              touch-manipulation animate-[bounce_3s_ease-in-out_infinite]
             "
           >
-            <span className="text-2xl sm:text-3xl md:text-4xl text-[#D4AF37] pointer-events-none">👑</span>
+            {/* Rotating Golden Ring Effect on Button Hover/Idle */}
+            <div className="absolute inset-1 rounded-full border border-dashed border-[#D4AF37]/60 animate-[spin_12s_linear_infinite] pointer-events-none" />
+
+            <span className="text-2xl sm:text-3xl md:text-4xl text-[#D4AF37] pointer-events-none drop-shadow-[0_0_10px_rgba(212,175,55,0.8)]">👑</span>
             <span className="mt-1 sm:mt-2 text-[10px] sm:text-[11px] md:text-xs tracking-[0.2em] md:tracking-[0.25em] text-[#E9C46A] font-bold uppercase pointer-events-none">
               Open Gate
             </span>
-            <span className="text-[#D4AF37] text-[10px] sm:text-xs mt-0.5 pointer-events-none">✦</span>
+            <span className="text-[#D4AF37] text-[10px] sm:text-xs mt-0.5 pointer-events-none animate-pulse">✦</span>
           </button>
         </div>
       )}

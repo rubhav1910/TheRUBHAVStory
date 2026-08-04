@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Royal Golden Falling Glitters & Sparkles Animation
+  // Falling Hearts Animation
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -23,71 +23,74 @@ export default function Hero() {
       height = canvas.height = canvas.offsetHeight;
     };
 
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
 
-    class Glitter {
+    class Heart {
       x: number;
       y: number;
       size: number;
       speedY: number;
       speedX: number;
       opacity: number;
-      twinkleSpeed: number;
+      spin: number;
+      spinSpeed: number;
       color: string;
 
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.size = Math.random() * 2.5 + 0.5; // Fine glitter dots
-        this.speedY = Math.random() * 0.8 + 0.3; // Gentle downward fall
+        this.size = Math.random() * 4 + 2;
+        this.speedY = Math.random() * 0.8 + 0.3;
         this.speedX = (Math.random() - 0.5) * 0.4;
-        this.opacity = Math.random();
-        this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+        this.opacity = Math.random() * 0.7 + 0.3;
+        this.spin = Math.random() * Math.PI * 2;
+        this.spinSpeed = (Math.random() - 0.5) * 0.02;
 
-        // Royal Champagne & Antique Gold Sparkle Palette
+        // Royal Champagne & Antique Gold Heart Palette
         const colors = ["#D4AF37", "#F3D98D", "#FFF0BE", "#E9C46A", "#FFFFFF"];
         this.color = colors[Math.floor(Math.random() * colors.length)];
       }
 
       update() {
         this.y += this.speedY;
-        this.x += this.speedX;
+        this.x += this.speedX + Math.sin(this.y * 0.02) * 0.3;
+        this.spin += this.spinSpeed;
 
-        // Twinkle (shimmering opacity) effect
-        this.opacity += this.twinkleSpeed;
-        if (this.opacity > 1 || this.opacity < 0.2) {
-          this.twinkleSpeed = -this.twinkleSpeed;
-        }
-
-        // Loop back to top
-        if (this.y > height) {
-          this.y = -10;
+        if (this.y > height + 20) {
+          this.y = -20;
           this.x = Math.random() * width;
         }
       }
 
       draw(context: CanvasRenderingContext2D) {
         context.save();
+        context.translate(this.x, this.y);
+        context.rotate(this.spin);
         context.globalAlpha = Math.max(0, Math.min(1, this.opacity));
         context.fillStyle = this.color;
         context.shadowColor = "#D4AF37";
-        context.shadowBlur = 8; // Glowing glitter effect
+        context.shadowBlur = 8;
 
         context.beginPath();
-        context.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        const r = this.size;
+        context.moveTo(0, r / 2);
+        context.bezierCurveTo(-r, -r / 2, -r * 1.5, r / 2, 0, r * 1.5);
+        context.bezierCurveTo(r * 1.5, r / 2, r, -r / 2, 0, r / 2);
+        context.closePath();
         context.fill();
+        
         context.restore();
       }
     }
 
-    const glitters: Glitter[] = Array.from({ length: 50 }, () => new Glitter());
+    const hearts: Heart[] = Array.from({ length: 20 }, () => new Heart());
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      glitters.forEach((g) => {
-        g.update();
-        g.draw(ctx);
+      hearts.forEach((h) => {
+        h.update();
+        h.draw(ctx);
       });
 
       animationFrameId = requestAnimationFrame(render);
@@ -121,7 +124,7 @@ export default function Hero() {
       {/* Bottom Gradient Shadow for Blessings readability */}
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0A0510]/95 via-[#0A0510]/50 to-transparent pointer-events-none z-[5]" />
 
-      {/* Falling Golden Glitters Canvas Layer */}
+      {/* Falling Golden Hearts Canvas Layer */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full pointer-events-none z-[6]"

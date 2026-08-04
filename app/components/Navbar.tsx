@@ -12,8 +12,7 @@ export default function Navbar() {
       setScrolled(window.scrollY > 60);
     };
 
-    window.addEventListener("scroll", handleScroll);
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -41,6 +40,7 @@ export default function Navbar() {
           z-50
           transition-all
           duration-700
+          will-change-[padding]
           ${scrolled ? "py-3" : "py-6"}
         `}
       >
@@ -56,6 +56,7 @@ export default function Navbar() {
             transition-all
             duration-700
             ease-in-out
+            will-change-[transform,background-color,padding,border-radius]
 
             ${
               scrolled
@@ -64,11 +65,10 @@ export default function Navbar() {
             }
           `}
         >
-
           {/* Logo & Title */}
           <a
             href="#home"
-            className="flex items-center gap-3.5 md:gap-5 shrink-0 group"
+            className="flex items-center gap-3.5 md:gap-5 shrink-0 group select-none"
           >
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-[#D4AF37]/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -122,7 +122,7 @@ export default function Navbar() {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setMenuOpen(true)}
-            className="md:hidden text-[#F3D98D] p-2 focus:outline-none transition-transform duration-300 active:scale-95"
+            className="md:hidden text-[#F3D98D] p-2 focus:outline-none transition-transform duration-300 active:scale-95 cursor-pointer"
             aria-label="Open Menu"
           >
             <svg
@@ -140,7 +140,6 @@ export default function Navbar() {
               />
             </svg>
           </button>
-
         </div>
       </header>
 
@@ -155,6 +154,7 @@ export default function Navbar() {
           transition-all
           duration-500
           ease-in-out
+          will-change-[opacity,visibility]
 
           ${
             menuOpen
@@ -164,33 +164,44 @@ export default function Navbar() {
         `}
       >
         {/* Glow effect for Mobile Overlay */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[450px] rounded-full bg-[#D4AF37]/15 blur-[160px] pointer-events-none animate-pulse duration-[4000ms]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[450px] rounded-full bg-[#D4AF37]/15 blur-[160px] pointer-events-none animate-pulse" />
 
         {/* Close Button */}
         <button
           onClick={() => setMenuOpen(false)}
-          className="absolute right-6 top-6 sm:right-8 sm:top-8 text-[#F3D98D] text-5xl focus:outline-none font-serif transition-transform duration-300 hover:rotate-90"
+          className="absolute right-6 top-6 sm:right-8 sm:top-8 text-[#F3D98D] text-5xl focus:outline-none font-serif transition-transform duration-300 hover:rotate-95 cursor-pointer"
           aria-label="Close Menu"
         >
           ×
         </button>
 
-        <div className="relative z-10 flex h-full flex-col items-center justify-center gap-6 px-6 text-center">
-
-          <span className={`text-[#D4AF37] text-xl tracking-[0.4em] mb-2 transition-all duration-700 delay-100 ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+        <div className="relative z-10 flex h-full flex-col items-center justify-center gap-6 px-6 text-center select-none">
+          <span
+            className={`
+              text-[#D4AF37] 
+              text-xl 
+              tracking-[0.4em] 
+              mb-2 
+              transition-all 
+              duration-700 
+              delay-100 
+              will-change-[transform,opacity]
+              ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
+            `}
+          >
             ✦ ❦ ✦
           </span>
 
           {links.map(([label, href], index) => {
-            // Dynamic stagger delay for each menu item
-            const delayClass = [
+            const delayClasses = [
               "delay-[150ms]",
               "delay-[200ms]",
               "delay-[250ms]",
               "delay-[300ms]",
               "delay-[350ms]",
               "delay-[400ms]",
-            ][index];
+            ];
+            const delayClass = delayClasses[index] || "delay-[150ms]";
 
             return (
               <a
@@ -208,6 +219,7 @@ export default function Navbar() {
                   hover:text-[#F3D98D]
                   hover:scale-105
                   transform
+                  will-change-[transform,opacity]
                   ${delayClass}
                   ${
                     menuOpen
@@ -221,7 +233,22 @@ export default function Navbar() {
             );
           })}
 
-          <div className={`mt-4 h-px w-24 bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent transition-all duration-700 delay-500 ${menuOpen ? "opacity-100 scale-100" : "opacity-0 scale-50"}`} />
+          <div
+            className={`
+              mt-4 
+              h-px 
+              w-24 
+              bg-gradient-to-r 
+              from-transparent 
+              via-[#D4AF37]/60 
+              to-transparent 
+              transition-all 
+              duration-700 
+              delay-500 
+              will-change-[transform,opacity]
+              ${menuOpen ? "opacity-100 scale-100" : "opacity-0 scale-50"}
+            `}
+          />
         </div>
       </div>
     </>

@@ -5,10 +5,10 @@ import FadeUp from "./FadeUp";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#4A0404] py-24 text-[#FAF9F6] border-t border-[#D4AF37]/30">
+    <footer className="relative overflow-hidden bg-[#4A0404] py-24 text-[#FAF9F6] border-t border-[#D4AF37]/30 select-none">
 
       {/* Royal Red Radial Glow with slow shifting */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202] pointer-events-none" />
       
       {/* Background soft moving aura */}
       <div className="absolute left-1/2 top-0 h-[450px] w-[450px] -translate-x-1/2 rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none animate-pulse duration-[5000ms]" />
@@ -17,7 +17,7 @@ export default function Footer() {
 
         {/* Logo with Gentle Floating Animation */}
         <FadeUp delay={0.1}>
-          <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto transition-transform duration-700 hover:scale-105">
+          <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto transition-transform duration-700 hover:scale-105 will-change-transform">
             <div className="absolute inset-0 rounded-full bg-[#D4AF37]/15 blur-xl animate-pulse" />
             <Image
               src="/Images/logo/vr-logo.png"

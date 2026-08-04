@@ -50,7 +50,7 @@ export default function Countdown() {
       height = canvas.height = canvas.offsetHeight;
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     class Star {
       x: number;
@@ -154,7 +154,7 @@ export default function Countdown() {
           ].map((item, index) => (
             <div
               key={index}
-              className="relative group bg-[#610808]/70 backdrop-blur-2xl p-3 sm:p-4 md:p-6 rounded-2xl md:rounded-3xl border border-[#D4AF37]/40 ring-1 ring-[#D4AF37]/20 shadow-[0_10px_30px_rgba(0,0,0,0.7)] transition-all duration-300 hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.25)] hover:-translate-y-0.5"
+              className="relative group bg-[#610808]/70 backdrop-blur-2xl p-3 sm:p-4 md:p-6 rounded-2xl md:rounded-3xl border border-[#D4AF37]/40 ring-1 ring-[#D4AF37]/20 shadow-[0_10px_30px_rgba(0,0,0,0.7)] transition-all duration-300 will-change-[transform,border-color,box-shadow] hover:border-[#D4AF37] hover:shadow-[0_15px_40px_rgba(212,175,55,0.25)] hover:-translate-y-0.5"
             >
               <span className="font-serif text-2xl sm:text-3xl md:text-5xl font-light text-[#FAF9F6] block tracking-wider drop-shadow-md">
                 {mounted ? String(item.value).padStart(2, '0') : '00'}

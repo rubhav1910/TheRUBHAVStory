@@ -21,9 +21,9 @@ export default function FallingPetals() {
       height = canvas.height = canvas.offsetHeight;
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    // Red Rose Petals & Gold Accents Particle Class
+    // Realistic Organic Rose Petal Class
     class Petal {
       x: number;
       y: number;
@@ -32,38 +32,44 @@ export default function FallingPetals() {
       speedX: number;
       angle: number;
       spin: number;
+      flip: number;
+      flipSpeed: number;
       color: string;
+      shadowColor: string;
       alpha: number;
 
       constructor() {
         this.x = Math.random() * width;
-        this.y = Math.random() * -height;
-        this.size = Math.random() * 6 + 4;
-        this.speedY = Math.random() * 1.2 + 0.6;
-        this.speedX = Math.sin(Math.random() * Math.PI) * 0.6;
-        this.angle = Math.random() * 360;
-        this.spin = (Math.random() - 0.5) * 0.025;
-        
-        // Rich Red Rose Petals & Warm Gold Tones
+        this.y = Math.random() * -height - 50;
+        this.size = Math.random() * 8 + 10; // Natural rose petal scale
+        this.speedY = Math.random() * 1.0 + 0.5; // Gentle falling speed
+        this.speedX = Math.random() * 0.8 - 0.4;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.03;
+        this.flip = Math.random() * Math.PI * 2;
+        this.flipSpeed = Math.random() * 0.04 + 0.02;
+
+        // Rich Velvet Rose Tones & Deep Red Shades for realism
         const colors = [
-          '#E53935', // Vibrant Rose Red
-          '#D32F2F', // Deep Red
-          '#C62828', // Crimson Red
-          '#FF5252', // Bright Red Accent
-          '#D4AF37', // Royal Gold
-          '#FFCDD2'  // Soft Rose Highlight
+          '#B91C1C', // Deep Crimson
+          '#DC2626', // Vibrant Red Rose
+          '#991B1B', // Dark Velvet Red
+          '#E11D48', // Rose Pink Red
+          '#881337', // Deep Maroon Red
         ];
         this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.alpha = Math.random() * 0.75 + 0.3;
+        this.shadowColor = '#450A0A';
+        this.alpha = Math.random() * 0.4 + 0.6;
       }
 
       update() {
         this.y += this.speedY;
-        this.x += Math.sin(this.y * 0.01) + this.speedX;
+        this.x += Math.sin(this.angle) * 0.8 + this.speedX;
         this.angle += this.spin;
+        this.flip += this.flipSpeed; // Creates 3D tumbling/fluttering illusion
 
-        if (this.y > height) {
-          this.y = -25;
+        if (this.y > height + 30) {
+          this.y = -40;
           this.x = Math.random() * width;
         }
       }
@@ -72,18 +78,45 @@ export default function FallingPetals() {
         context.save();
         context.translate(this.x, this.y);
         context.rotate(this.angle);
+        
+        // Scale horizontally using cosine of flip to simulate 3D rotation/flutter
+        const scaleX = Math.cos(this.flip);
+        context.scale(scaleX, 1);
+
         context.globalAlpha = this.alpha;
         context.fillStyle = this.color;
-        
-        // Draw Realistic Rose Petal Oval Shape
+        context.shadowColor = this.shadowColor;
+        context.shadowBlur = 6;
+
+        // Realistic Organic Rose Petal Shape Path (Curved teardrop/heart-ish curve)
         context.beginPath();
-        context.ellipse(0, 0, this.size, this.size * 1.6, Math.PI / 4, 0, 2 * Math.PI);
+        context.moveTo(0, -this.size);
+        context.bezierCurveTo(
+          this.size * 0.9, -this.size * 0.8,
+          this.size * 1.1, this.size * 0.6,
+          0, this.size
+        );
+        context.bezierCurveTo(
+          -this.size * 1.1, this.size * 0.6,
+          -this.size * 0.9, -this.size * 0.8,
+          0, -this.size
+        );
+        context.closePath();
         context.fill();
+
+        // Subtle inner vein/highlight line for depth
+        context.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+        context.lineWidth = 0.8;
+        context.beginPath();
+        context.moveTo(0, -this.size * 0.6);
+        context.lineTo(0, this.size * 0.4);
+        context.stroke();
+
         context.restore();
       }
     }
 
-    const petalsCount = 40;
+    const petalsCount = 35; // Balanced count for high performance & beauty
     const petals: Petal[] = Array.from({ length: petalsCount }, () => new Petal());
 
     const render = () => {
@@ -108,7 +141,7 @@ export default function FallingPetals() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-10"
+      className="absolute inset-0 w-full h-full pointer-events-none z-10 will-change-transform"
     />
   );
 }
