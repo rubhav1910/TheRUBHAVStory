@@ -60,7 +60,7 @@ export default function Navbar() {
 
             ${
               scrolled
-                ? "backdrop-blur-2xl bg-[#4A0404]/85 border border-[#D4AF37]/40 shadow-[0_15px_35px_rgba(0,0,0,0.6)] rounded-full py-3 px-8 scale-[0.98]"
+                ? "backdrop-blur-md bg-[#FAF6F0]/90 border border-[#7A2035]/20 shadow-[0_8px_30px_rgba(122,32,53,0.12)] rounded-full py-2.5 px-6 scale-[0.98]"
                 : "bg-transparent"
             }
           `}
@@ -70,45 +70,48 @@ export default function Navbar() {
             href="#home"
             className="flex items-center gap-3.5 md:gap-5 shrink-0 group select-none"
           >
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-[#D4AF37]/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {/* Logo Wrapper with Contrast Glow & Dark Filter */}
+            <div className="relative flex items-center justify-center p-1 rounded-full bg-[#7A2035]/15 backdrop-blur-sm border border-[#7A2035]/20">
+              <div className="absolute inset-0 rounded-full bg-[#7A2035]/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <Image
                 src="/Images/logo/vr-logo.png"
                 alt="VR Logo"
-                width={90}
-                height={90}
+                width={1090}
+                height={1090}
                 priority
-                className="w-12 sm:w-14 md:w-16 h-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                /* Pure Maroon Tint filter applied so logo is 100% visible on light bg */
+                className="w-8 sm:w-10 md:w-12 h-auto object-contain transition-transform duration-500 group-hover:scale-105 filter invert-[18%] sepia-[48%] saturate-[3545%] hue-rotate-[323deg] brightness-[88%] contrast-[95%]"
               />
             </div>
 
-            <h1 className="font-serif text-base sm:text-lg md:text-2xl tracking-[0.18em] text-[#FAF9F6] whitespace-nowrap font-light transition-colors duration-300 group-hover:text-[#F3D98D]">
+            <h1 className="font-serif text-sm sm:text-base md:text-xl tracking-[0.2em] text-[#5C1428] whitespace-nowrap font-semibold transition-colors duration-300 group-hover:text-[#7A2035]">
               THE RUBHAV STORY
             </h1>
           </a>
 
           {/* Desktop Menu */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {links.map(([label, href]) => (
               <a
                 key={label}
                 href={href}
                 className="
                   relative
+                  font-serif
                   text-xs lg:text-sm
-                  tracking-[0.22em]
-                  text-[#FAF9F6]/90
+                  tracking-[0.2em]
+                  text-[#7A2035]
                   font-medium
                   transition-all
                   duration-300
-                  hover:text-[#F3D98D]
+                  hover:text-[#5C1428]
 
                   after:absolute
                   after:left-0
-                  after:-bottom-2
-                  after:h-[1px]
+                  after:-bottom-1.5
+                  after:h-[1.5px]
                   after:w-0
-                  after:bg-[#D4AF37]
+                  after:bg-[#7A2035]
                   after:transition-all
                   after:duration-300
                   hover:after:w-full
@@ -149,8 +152,8 @@ export default function Navbar() {
           fixed
           inset-0
           z-[999]
-          bg-[#2B0202]/95
-          backdrop-blur-3xl
+          bg-[#FAF6F0]/98
+          backdrop-blur-2xl
           transition-all
           duration-500
           ease-in-out
@@ -213,10 +216,10 @@ export default function Navbar() {
                   text-2xl
                   sm:text-3xl
                   tracking-[0.2em]
-                  text-[#FAF9F6]
+                  text-[#5C1428]
                   transition-all
                   duration-500
-                  hover:text-[#F3D98D]
+                  hover:text-[#7A2035]
                   hover:scale-105
                   transform
                   will-change-[transform,opacity]

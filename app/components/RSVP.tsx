@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import FadeUp from "./FadeUp";
 
 export default function RSVP() {
   const [formData, setFormData] = useState({
@@ -28,144 +30,163 @@ We would love to attend your wedding celebration!
   };
 
   return (
-    <section
-      id="rsvp"
-      className="relative overflow-hidden py-24 bg-[#4A0404] text-[#FAF9F6]"
-    >
-      {/* Royal Velvet Radial Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none" />
+    <FadeUp delay={0.35}>
+      <section
+        id="rsvp"
+        className="relative overflow-hidden py-16 md:py-24 bg-[#FAF6F0] text-[#5C1428] select-none flex flex-col justify-center items-center"
+      >
+        {/* Ganesh Ji Background Image with Subtle Opacity */}
+        <div className="absolute inset-0 pointer-events-none">
+          <Image
+            src="/Images/ganeshji.jpg"
+            alt="Ganesh Ji Background"
+            fill
+            priority
+            className="object-cover object-center opacity-15"
+          />
+        </div>
 
-      <div className="relative mx-auto max-w-3xl px-6">
-        {/* Container Scroll Box */}
-        <div className="relative rounded-[40px] border border-[#D4AF37]/40 bg-[#610808]/70 backdrop-blur-3xl p-8 md:p-14 shadow-[0_35px_120px_rgba(0,0,0,0.7)]">
-          {/* Corner Motifs */}
-          <span className="absolute top-5 left-5 text-[#D4AF37]/60 text-2xl font-serif">❦</span>
-          <span className="absolute top-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-90">❦</span>
-          <span className="absolute bottom-5 left-5 text-[#D4AF37]/60 text-2xl font-serif -rotate-90">❦</span>
-          <span className="absolute bottom-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-180">❦</span>
+        {/* Ambient Warm Golden Glow Overlay */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[450px] w-[450px] rounded-full bg-[#D4AF37]/20 blur-[140px] pointer-events-none" />
 
-          <div className="text-center">
-            <span className="text-[#D4AF37] text-xl tracking-[0.4em]">✦ ❦ ✦</span>
+        <div className="relative z-20 mx-auto max-w-3xl px-4 md:px-6 w-full">
 
-            <p className="mt-3 uppercase tracking-[0.5em] text-xs md:text-sm text-[#F3D98D] font-medium drop-shadow-md">
-              RSVP
-            </p>
+          {/* Container Scroll Box */}
+          <div className="relative rounded-[28px] md:rounded-[40px] border border-[#7A2035]/20 bg-[#FAF6F0]/90 backdrop-blur-md p-6 sm:p-10 md:p-14 shadow-[0_15px_40px_rgba(122,32,53,0.08)]">
 
-            <h2 className="mt-4 font-serif text-3xl md:text-5xl text-[#FAF9F6] tracking-wide font-light leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
-              We'd Be Honoured
-              <br />
-              To Celebrate With You
-            </h2>
+            {/* Corner Motifs */}
+            <span className="absolute top-4 left-4 sm:top-5 sm:left-5 text-[#7A2035]/70 text-xl md:text-2xl font-serif pointer-events-none">❦</span>
+            <span className="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#7A2035]/70 text-xl md:text-2xl font-serif rotate-90 pointer-events-none">❦</span>
+            <span className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 text-[#7A2035]/70 text-xl md:text-2xl font-serif -rotate-90 pointer-events-none">❦</span>
+            <span className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 text-[#7A2035]/70 text-xl md:text-2xl font-serif rotate-180 pointer-events-none">❦</span>
 
-            <div className="mx-auto mt-6 flex items-center justify-center gap-4">
-              <div className="h-px w-20 bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
-              <span className="text-[#D4AF37] text-xs">◆</span>
-              <div className="h-px w-20 bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
-            </div>
+            <div className="text-center">
 
-            <p className="mx-auto mt-6 max-w-xl font-serif text-sm md:text-lg italic leading-relaxed text-[#FAF9F6]/95 font-light drop-shadow-md">
-              Your presence will make our wedding celebration even more
-              memorable. Kindly let us know if you'll be joining us.
-            </p>
+              <span className="text-[#7A2035] text-xl tracking-[0.4em] drop-shadow-sm">✦ ❦ ✦</span>
 
-            {/* Form */}
-            <form onSubmit={handleWhatsAppSend} className="mt-10 text-left space-y-6 max-w-lg mx-auto">
-              
-              {/* Name */}
-              <div>
-                <label className="block font-serif text-sm text-[#F3D98D] mb-2 drop-shadow-md">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full rounded-xl bg-white/[0.08] border border-[#D4AF37]/40 px-4 py-3 font-sans text-sm text-[#FAF9F6] placeholder-[#FAF9F6]/50 focus:border-[#D4AF37] focus:outline-none transition-colors"
-                  placeholder="Enter your name"
-                />
+              <p className="mt-3 uppercase tracking-[0.45em] text-xs md:text-sm text-[#7A2035] font-semibold">
+                RSVP
+              </p>
+
+              <h2 className="mt-3 md:mt-4 font-serif text-3xl md:text-5xl text-[#5C1428] tracking-wide font-medium leading-tight">
+                We'd Be Honoured
+                <br />
+                To Celebrate With You
+              </h2>
+
+              <div className="mx-auto mt-6 flex items-center justify-center gap-4">
+                <div className="h-px w-20 bg-gradient-to-r from-transparent to-[#7A2035]/50" />
+                <span className="text-[#7A2035] text-xs">◆</span>
+                <div className="h-px w-20 bg-gradient-to-l from-transparent to-[#7A2035]/50" />
               </div>
 
-              {/* Options Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <p className="mx-auto mt-6 max-w-xl font-serif text-sm md:text-lg italic leading-relaxed text-[#5C1428]/90 font-light">
+                Your presence will make our wedding celebration even more
+                memorable. Kindly let us know if you'll be joining us.
+              </p>
+
+              {/* Form */}
+              <form onSubmit={handleWhatsAppSend} className="mt-8 md:mt-10 text-left space-y-5 max-w-lg mx-auto">
+
+                {/* Name */}
                 <div>
-                  <label className="block font-serif text-sm text-[#F3D98D] mb-2 drop-shadow-md">
-                    Will you attend?
+                  <label className="block font-serif text-sm text-[#7A2035] font-medium mb-2">
+                    Full Name *
                   </label>
-                  <select
-                    value={formData.attending}
-                    onChange={(e) => setFormData({ ...formData, attending: e.target.value })}
-                    className="w-full rounded-xl bg-[#4A0404] border border-[#D4AF37]/40 px-4 py-3 font-sans text-sm text-[#FAF9F6] focus:border-[#D4AF37] focus:outline-none transition-colors"
-                  >
-                    <option value="Will Attend ✅" className="bg-[#4A0404] text-[#FAF9F6]">Will Attend ✅</option>
-                    <option value="Unable to Attend ❌" className="bg-[#4A0404] text-[#FAF9F6]">Unable to Attend ❌</option>
-                  </select>
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full rounded-xl bg-[#FAF6F0] border border-[#7A2035]/30 px-4 py-3 font-sans text-sm text-[#5C1428] placeholder-[#5C1428]/40 focus:border-[#7A2035] focus:ring-1 focus:ring-[#7A2035] focus:outline-none transition-all"
+                    placeholder="Enter your name"
+                  />
                 </div>
 
-                <div>
-                  <label className="block font-serif text-sm text-[#F3D98D] mb-2 drop-shadow-md">
-                    Number of Guests
-                  </label>
-                  <select
-                    value={formData.guests}
-                    onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
-                    className="w-full rounded-xl bg-[#4A0404] border border-[#D4AF37]/40 px-4 py-3 font-sans text-sm text-[#FAF9F6] focus:border-[#D4AF37] focus:outline-none transition-colors"
-                  >
-                    <option value="1" className="bg-[#4A0404] text-[#FAF9F6]">1 Guest</option>
-                    <option value="2" className="bg-[#4A0404] text-[#FAF9F6]">2 Guests</option>
-                    <option value="3" className="bg-[#4A0404] text-[#FAF9F6]">3 Guests</option>
-                    <option value="4+" className="bg-[#4A0404] text-[#FAF9F6]">4+ Guests</option>
-                  </select>
+                {/* Options Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block font-serif text-sm text-[#7A2035] font-medium mb-2">
+                      Will you attend?
+                    </label>
+                    <select
+                      value={formData.attending}
+                      onChange={(e) => setFormData({ ...formData, attending: e.target.value })}
+                      className="w-full rounded-xl bg-[#FAF6F0] border border-[#7A2035]/30 px-4 py-3 font-sans text-sm text-[#5C1428] focus:border-[#7A2035] focus:ring-1 focus:ring-[#7A2035] focus:outline-none transition-all cursor-pointer"
+                    >
+                      <option value="Will Attend ✅" className="bg-[#FAF6F0] text-[#5C1428]">Will Attend ✅</option>
+                      <option value="Unable to Attend ❌" className="bg-[#FAF6F0] text-[#5C1428]">Unable to Attend ❌</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block font-serif text-sm text-[#7A2035] font-medium mb-2">
+                      Number of Guests
+                    </label>
+                    <select
+                      value={formData.guests}
+                      onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
+                      className="w-full rounded-xl bg-[#FAF6F0] border border-[#7A2035]/30 px-4 py-3 font-sans text-sm text-[#5C1428] focus:border-[#7A2035] focus:ring-1 focus:ring-[#7A2035] focus:outline-none transition-all cursor-pointer"
+                    >
+                      <option value="1" className="bg-[#FAF6F0] text-[#5C1428]">1 Guest</option>
+                      <option value="2" className="bg-[#FAF6F0] text-[#5C1428]">2 Guests</option>
+                      <option value="3" className="bg-[#FAF6F0] text-[#5C1428]">3 Guests</option>
+                      <option value="4+" className="bg-[#FAF6F0] text-[#5C1428]">4+ Guests</option>
+                    </select>
+                  </div>
                 </div>
+
+                {/* Submit Button */}
+                <div className="pt-4 text-center">
+                  <button
+                    type="submit"
+                    className="
+                      w-full
+                      inline-flex
+                      items-center
+                      justify-center
+                      gap-2
+                      rounded-full
+                      bg-gradient-to-r from-[#7A2035] via-[#942943] to-[#7A2035]
+                      px-8
+                      py-3.5
+                      font-sans
+                      text-xs sm:text-sm
+                      uppercase
+                      tracking-widest
+                      font-bold
+                      text-[#FAF6F0]
+                      shadow-md
+                      transition-all
+                      duration-300
+                      hover:scale-105
+                      hover:shadow-[0_10px_25px_rgba(122,32,53,0.3)]
+                      active:scale-95
+                      cursor-pointer
+                    "
+                  >
+                    <span>💬</span> RSVP on WhatsApp
+                  </button>
+                </div>
+
+              </form>
+
+              {/* Couple Info */}
+              <div className="mt-10 pt-6 border-t border-[#7A2035]/20">
+                <p className="font-serif text-xl sm:text-2xl text-[#5C1428] font-medium tracking-wide">
+                  Vaibhav & Ruchita
+                </p>
+                <p className="mt-1 tracking-[0.25em] uppercase text-[#7A2035] text-xs sm:text-sm font-semibold">
+                  +91 70141 64334
+                </p>
               </div>
 
-              {/* Submit Button */}
-              <div className="pt-4 text-center">
-                <button
-                  type="submit"
-                  className="
-                    w-full
-                    inline-flex
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-full
-                    bg-gradient-to-r from-[#D4AF37] via-[#E9C46A] to-[#D4AF37]
-                    px-8
-                    py-4
-                    font-sans
-                    text-xs sm:text-sm
-                    uppercase
-                    tracking-widest
-                    font-bold
-                    text-[#4A0404]
-                    transition-all
-                    duration-300
-                    hover:scale-105
-                    hover:shadow-[0_0_35px_rgba(212,175,55,0.7)]
-                    cursor-pointer
-                  "
-                >
-                  <span>💬</span> RSVP on WhatsApp
-                </button>
-              </div>
-
-            </form>
-
-            {/* Couple Info */}
-            <div className="mt-12 pt-8 border-t border-[#D4AF37]/30">
-              <p className="font-serif text-2xl text-[#FAF9F6] font-light tracking-wide drop-shadow-md">
-                Ruchita & Vaibhav
-              </p>
-              <p className="mt-2 tracking-[0.3em] uppercase text-[#F3D98D] text-xs sm:text-sm font-medium drop-shadow-md">
-                +91 70141 64334
-              </p>
             </div>
 
           </div>
+
         </div>
-      </div>
-    </section>
+      </section>
+    </FadeUp>
   );
 }

@@ -5,86 +5,89 @@ import FadeUp from "./FadeUp";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#4A0404] py-24 text-[#FAF9F6] border-t border-[#D4AF37]/30 select-none">
+    <footer className="relative overflow-hidden pt-8 pb-10 md:pt-10 md:pb-14 text-[#5C1428] border-t border-[#7A2035]/25 select-none bg-[#FAF6F0]">
 
-      {/* Royal Red Radial Glow with slow shifting */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202] pointer-events-none" />
-      
-      {/* Background soft moving aura */}
-      <div className="absolute left-1/2 top-0 h-[450px] w-[450px] -translate-x-1/2 rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none animate-pulse duration-[5000ms]" />
+      {/* Ganesh Ji & Floral Background Image */}
+      <div className="absolute inset-0 pointer-events-none">
+        <Image
+          src="/Images/ganeshji.jpg"
+          alt="Ganesh Ji Background"
+          fill
+          priority
+          className="object-cover object-center opacity-90"
+        />
+      </div>
 
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+      {/* Ambient Warm Golden Glow Overlay */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-[#D4AF37]/10 blur-[100px] pointer-events-none" />
 
-        {/* Logo with Gentle Floating Animation */}
+      <div className="relative z-20 mx-auto max-w-4xl px-6 text-center">
+
+        {/* Logo - Compact & Visible */}
         <FadeUp delay={0.1}>
-          <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto transition-transform duration-700 hover:scale-105 will-change-transform">
-            <div className="absolute inset-0 rounded-full bg-[#D4AF37]/15 blur-xl animate-pulse" />
+          <div className="relative w-16 h-16 md:w-24 md:h-24 mx-auto transition-transform duration-700 hover:scale-105">
             <Image
               src="/Images/logo/vr-logo.png"
               alt="VR Logo"
               fill
-              sizes="(max-width: 768px) 128px, 160px"
+              sizes="(max-width: 768px) 64px, 96px"
               priority
-              className="object-contain drop-shadow-[0_0_20px_rgba(212,175,55,0.4)] animate-[bounce_4s_ease-in-out_infinite]"
+              className="object-contain drop-shadow-[0_3px_8px_rgba(122,32,53,0.2)] animate-[bounce_4s_ease-in-out_infinite]"
             />
           </div>
         </FadeUp>
 
         {/* Top Diamond Divider */}
         <FadeUp delay={0.2}>
-          <div className="mx-auto mt-6 flex items-center justify-center gap-4">
-            <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
-            <span className="text-[#D4AF37] text-xs animate-spin duration-[12000ms] inline-block">◆</span>
-            <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
+          <div className="mx-auto mt-1 flex items-center justify-center gap-3">
+            <div className="h-px w-10 md:w-14 bg-gradient-to-r from-transparent to-[#7A2035]/50" />
+            <span className="text-[#7A2035] text-[9px]">◆</span>
+            <div className="h-px w-10 md:w-14 bg-gradient-to-l from-transparent to-[#7A2035]/50" />
           </div>
         </FadeUp>
 
-        {/* Names with Luxury Glow */}
+        {/* Names */}
         <FadeUp delay={0.3}>
-          <h2 className="mt-8 font-serif text-4xl md:text-6xl text-[#FAF9F6] tracking-wide font-light transition-all duration-500 hover:text-[#F3D98D] cursor-default">
-            Ruchita
-          </h2>
-
-          <div className="my-2 font-serif text-2xl md:text-3xl text-[#D4AF37] italic scale-110">
-            &
-          </div>
-
-          <h2 className="font-serif text-4xl md:text-6xl text-[#FAF9F6] tracking-wide font-light transition-all duration-500 hover:text-[#F3D98D] cursor-default">
+          <h2 className="mt-2 font-serif text-2xl md:text-3xl text-[#5C1428] tracking-wide font-medium">
             Vaibhav
           </h2>
 
-          <p className="mt-8 uppercase tracking-[0.45em] text-xs md:text-sm text-[#F3D98D] font-medium drop-shadow-[0_2px_10px_rgba(243,217,141,0.2)]">
+          <div className="font-serif text-base md:text-lg text-[#7A2035] italic leading-none">
+            &
+          </div>
+
+          <h2 className="mt-0.5 font-serif text-2xl md:text-3xl text-[#5C1428] tracking-wide font-medium">
+            Ruchita
+          </h2>
+
+          <p className="mt-2 uppercase tracking-[0.35em] text-[10px] md:text-xs text-[#7A2035] font-semibold">
             24 • 25 January 2027
           </p>
         </FadeUp>
 
-        {/* Quote */}
+        {/* Quote as Normal Text (Box Removed) */}
         <FadeUp delay={0.4}>
-          <p className="mx-auto mt-8 max-w-2xl font-serif text-base md:text-lg leading-relaxed text-[#FAF9F6]/90 italic font-light">
-            Thank you for being a part of our journey.
-            <br className="hidden md:block" />
-            Your love, blessings and presence will make our celebration
-            truly unforgettable.
+          <p className="mx-auto mt-2.5 max-w-lg font-serif text-xs md:text-sm leading-relaxed text-[#5C1428] italic font-medium px-4">
+            Thank you for being a part of our journey. Your love, blessings and presence will make our celebration truly unforgettable.
           </p>
         </FadeUp>
 
-        {/* Bottom Divider & Elements */}
+        {/* Bottom Elements */}
         <FadeUp delay={0.5}>
-          <div className="mx-auto mt-12 flex items-center justify-center gap-4">
-            <div className="h-px w-20 bg-gradient-to-r from-transparent to-[#D4AF37]/40" />
-            <span className="text-[#D4AF37] text-xs tracking-widest animate-pulse duration-1000">✦ ❦ ✦</span>
-            <div className="h-px w-20 bg-gradient-to-l from-transparent to-[#D4AF37]/40" />
+          <div className="mx-auto mt-3 flex items-center justify-center gap-3">
+            <div className="h-px w-8 bg-gradient-to-r from-transparent to-[#7A2035]/40" />
+            <span className="text-[#7A2035] text-[9px] tracking-widest">✦ ❦ ✦</span>
+            <div className="h-px w-8 bg-gradient-to-l from-transparent to-[#7A2035]/40" />
           </div>
 
-          <p className="mt-8 text-xs md:text-sm tracking-[0.35em] uppercase text-[#FAF9F6]/70 font-sans">
-            With Love • Ruchita & Vaibhav
+          <p className="mt-2 text-[10px] md:text-xs tracking-[0.3em] uppercase text-[#7A2035] font-sans font-bold">
+            With Love • Vaibhav & Ruchita
           </p>
 
-          <div className="mt-3 inline-block group">
-            <p className="text-xs md:text-sm text-[#F3D98D] font-sans transition-transform duration-300 group-hover:scale-105 cursor-pointer">
+          <div className="mt-1">
+            <p className="text-[10px] md:text-xs text-[#5C1428] font-sans font-semibold">
               Made with ❤️ for our Family & Friends
             </p>
-            <div className="h-px w-0 bg-[#D4AF37] mx-auto transition-all duration-500 group-hover:w-full mt-1" />
           </div>
         </FadeUp>
 

@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
+import Image from "next/image";
+import FadeUp from "./FadeUp";
 
 export default function Venue() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  // Falling Rose Petals Canvas Animation
+  // Gentle Falling Petals Canvas Animation
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -39,16 +40,15 @@ export default function Venue() {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * -height;
-        this.size = Math.random() * 5 + 3; // Delicate petal size
-        this.speedY = Math.random() * 1.2 + 0.5;
-        this.speedX = Math.sin(Math.random() * Math.PI) * 0.5;
+        this.size = Math.random() * 4 + 2.5;
+        this.speedY = Math.random() * 1.2 + 0.6;
+        this.speedX = Math.sin(Math.random() * Math.PI) * 0.4;
         this.angle = Math.random() * 360;
         this.spin = (Math.random() - 0.5) * 0.02;
 
-        // Royal Rose and Golden Petal Shades
-        const colors = ["#D4AF37", "#E9C46A", "#E8B4B8", "#F3D98D", "#D8A7B1", "#FF6B6B"];
+        const colors = ["#D4AF37", "#E6C280", "#E8B4B8", "#F3D98D", "#D8A7B1", "#7A2035"];
         this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.alpha = Math.random() * 0.7 + 0.3;
+        this.alpha = Math.random() * 0.6 + 0.3;
       }
 
       update() {
@@ -56,7 +56,7 @@ export default function Venue() {
         this.x += Math.sin(this.y * 0.01) + this.speedX;
         this.angle += this.spin;
 
-        if (this.y > height + 20) {
+        if (this.y > height) {
           this.y = -20;
           this.x = Math.random() * width;
         }
@@ -66,10 +66,8 @@ export default function Venue() {
         context.save();
         context.translate(this.x, this.y);
         context.rotate(this.angle);
-        context.globalAlpha = Math.max(0, Math.min(1, this.alpha));
+        context.globalAlpha = this.alpha;
         context.fillStyle = this.color;
-        context.shadowColor = "#D4AF37";
-        context.shadowBlur = 6;
 
         context.beginPath();
         context.ellipse(0, 0, this.size, this.size * 1.8, Math.PI / 4, 0, 2 * Math.PI);
@@ -78,7 +76,7 @@ export default function Venue() {
       }
     }
 
-    const petals: Petal[] = Array.from({ length: 25 }, () => new Petal());
+    const petals: Petal[] = Array.from({ length: 40 }, () => new Petal());
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -100,182 +98,82 @@ export default function Venue() {
   }, []);
 
   return (
-    <section
-      id="venue"
-      className="relative overflow-hidden py-24 bg-[#4A0404] text-[#FAF9F6] select-none"
-    >
-      {/* Celebration Matched Royal Red Vibrant Glows */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#8B0000] via-[#4A0404] to-[#2B0202]" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-[#D4AF37]/20 blur-[170px] pointer-events-none" />
+    <div id="venue" className="relative w-full select-none bg-[#FAF6F0]">
+      {/* Falling Petals Canvas */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-10" />
 
-      {/* Falling Rose Petals Canvas Layer - Moved to Foreground (z-30) */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-30"
-      />
+      <section className="relative min-h-screen pt-12 sm:pt-16 pb-8 px-4 flex flex-col justify-start items-center overflow-hidden">
+        {/* Background Image */}
+        <Image
+          src="/Images/mehendiimage.jpg"
+          alt="Venue Background"
+          fill
+          priority
+          className="object-cover object-center"
+        />
 
-      <div className="relative z-20 mx-auto max-w-7xl px-6">
-        {/* Heading */}
-        <div className="text-center">
-          <span className="text-[#D4AF37] text-xl tracking-[0.4em] drop-shadow">
-            ✦ ❦ ✦
-          </span>
-
-          <p className="mt-3 uppercase tracking-[0.5em] text-xs sm:text-sm text-[#F3D98D] font-medium drop-shadow-md">
-            Venue
-          </p>
-
-          <h2 className="mt-4 font-serif text-4xl md:text-6xl text-[#FAF9F6] tracking-wide font-light drop-shadow-md">
-            Join Us In Ajmer
-          </h2>
-
-          <div className="mx-auto mt-6 flex items-center justify-center gap-4">
-            <div className="h-px w-24 bg-gradient-to-r from-transparent to-[#D4AF37]/60" />
-            <span className="text-[#D4AF37] text-xs">◆</span>
-            <div className="h-px w-24 bg-gradient-to-l from-transparent to-[#D4AF37]/60" />
-          </div>
-        </div>
-
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
-          {/* Image Container with Royal Border */}
-          <div className="relative overflow-hidden rounded-[40px] border border-[#D4AF37]/40 bg-[#610808]/70 backdrop-blur-3xl shadow-[0_35px_120px_rgba(0,0,0,0.7)] group">
-            <Image
-              src="/Images/venue.jpg"
-              alt="Ajmer Bagh"
-              width={900}
-              height={700}
-              className="h-full w-full object-cover transition duration-700 hover:scale-105"
-            />
-
-            {/* Corner Motifs on Image */}
-            <span className="absolute top-4 left-4 text-[#D4AF37]/70 text-2xl font-serif pointer-events-none">
-              ❦
-            </span>
-            <span className="absolute top-4 right-4 text-[#D4AF37]/70 text-2xl font-serif rotate-90 pointer-events-none">
-              ❦
-            </span>
-            <span className="absolute bottom-4 left-4 text-[#D4AF37]/70 text-2xl font-serif -rotate-90 pointer-events-none">
-              ❦
-            </span>
-            <span className="absolute bottom-4 right-4 text-[#D4AF37]/70 text-2xl font-serif rotate-180 pointer-events-none">
-              ❦
-            </span>
-          </div>
-
-          {/* Glassmorphic Royal Red Card */}
-          <div className="relative rounded-[40px] border border-[#D4AF37]/40 bg-[#610808]/70 backdrop-blur-3xl p-8 sm:p-12 shadow-[0_35px_120px_rgba(0,0,0,0.7)]">
-            {/* Corner Motifs */}
-            <span className="absolute top-5 left-5 text-[#D4AF37]/60 text-2xl font-serif">
-              ❦
-            </span>
-            <span className="absolute top-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-90">
-              ❦
-            </span>
-            <span className="absolute bottom-5 left-5 text-[#D4AF37]/60 text-2xl font-serif -rotate-90">
-              ❦
-            </span>
-            <span className="absolute bottom-5 right-5 text-[#D4AF37]/60 text-2xl font-serif rotate-180">
-              ❦
-            </span>
-
-            <p className="uppercase tracking-[0.35em] text-xs sm:text-sm text-[#F3D98D] font-medium drop-shadow-md">
-              Wedding Venue
-            </p>
-
-            <h3 className="mt-3 font-serif text-4xl sm:text-5xl text-[#FAF9F6] font-light tracking-wide drop-shadow-md">
-              Ajmer Bagh
-            </h3>
-
-            <p className="mt-6 font-serif text-base sm:text-lg text-[#FAF9F6]/95 leading-relaxed font-light italic drop-shadow-md">
-              We warmly invite you to celebrate our wedding amidst the elegance
-              of Ajmer Bagh, where every corner will be filled with love,
-              laughter and unforgettable memories.
-            </p>
-
-            <div className="mt-8 space-y-6">
-              {/* Location */}
-              <div className="flex items-start gap-4">
-                <span className="text-xl text-[#D4AF37]">📍</span>
-                <div>
-                  <p className="font-serif text-lg text-[#F3D98D] font-medium drop-shadow-md">
-                    Location
-                  </p>
-                  <p className="font-sans text-sm sm:text-base text-[#FAF9F6]/90 font-light">
-                    Ajmer Bagh, Ajmer, Rajasthan
-                  </p>
-                </div>
-              </div>
-
-              {/* Dates */}
-              <div className="flex items-start gap-4">
-                <span className="text-xl text-[#D4AF37]">🗓️</span>
-                <div>
-                  <p className="font-serif text-lg text-[#F3D98D] font-medium drop-shadow-md">
-                    Wedding Dates
-                  </p>
-                  <p className="font-sans text-sm sm:text-base text-[#FAF9F6]/90 font-light">
-                    24 & 25 January 2027
-                  </p>
-                </div>
+        <FadeUp delay={0.2}>
+          <div className="relative z-20 mx-auto max-w-sm w-full flex flex-col items-center text-center px-4">
+            
+            {/* Header Section */}
+            <div className="mb-4 space-y-1 flex flex-col items-center">
+              <p className="uppercase tracking-[0.25em] text-[10px] text-[#7A2035] font-semibold drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)]">
+                Wedding Venue
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#5C1428] font-medium tracking-wide drop-shadow-[0_2px_4px_rgba(255,255,255,0.9)]">
+                Join Us In Ajmer
+              </h2>
+              
+              {/* Divider Motif */}
+              <div className="pt-1 flex items-center justify-center gap-2">
+                <div className="h-px w-12 bg-[#7A2035]/40" />
+                <span className="text-[#7A2035] text-[9px]">❖</span>
+                <div className="h-px w-12 bg-[#7A2035]/40" />
               </div>
             </div>
 
-            {/* Solid Golden Theme Matched Button */}
-            <a
-              href="https://maps.app.goo.gl/dd96LegbN69FmPDH6"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                mt-8
-                w-full
-                inline-flex
-                items-center
-                justify-center
-                gap-2.5
-                rounded-full
-                bg-gradient-to-r
-                from-[#D4AF37]
-                via-[#E9C46A]
-                to-[#D4AF37]
-                px-8
-                py-4
-                shadow-[0_6px_25px_rgba(212,175,55,0.4)]
-                transition-all
-                duration-500
-                hover:scale-[1.02]
-                hover:shadow-[0_10px_35px_rgba(212,175,55,0.7)]
-                cursor-pointer
-                group/btn
-              "
-            >
-              {/* Custom Map Pin SVG Icon (Dark Theme Color) */}
-              <svg 
-                className="w-5 h-5 text-[#3D0202] transition-transform duration-300 group-hover/btn:scale-110" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2.5" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-
-              <span className="
-                font-serif
-                text-sm
-                sm:text-base
-                tracking-[0.2em]
-                font-semibold
-                text-[#3D0202]
-              ">
-                Open in Google Maps
+            {/* Date Pill Tag */}
+            <div className="mb-3">
+              <span className="inline-block px-4 py-1 rounded-full border border-[#7A2035]/30 bg-[#FAF6F0]/80 text-[#7A2035] uppercase tracking-[0.15em] text-[10px] font-semibold shadow-xs">
+                24 & 25 January 2027
               </span>
-            </a>
+            </div>
+
+            {/* Main Title */}
+            <h3 className="mb-6 font-serif text-2xl sm:text-3xl text-[#5C1428] font-medium drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)]">
+              Ajmer Bagh
+            </h3>
+
+            {/* Location & Description Block */}
+            <div className="space-y-2 w-full flex flex-col items-center">
+              <span className="text-[10px] uppercase tracking-[0.25em] text-[#7A2035] font-semibold flex items-center gap-1">
+                ❖ Location
+              </span>
+              
+              <h4 className="font-serif text-lg text-[#5C1428] font-medium drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)]">
+                Ajmer Bagh, Ajmer, Rajasthan
+              </h4>
+
+              <p className="text-[12px] text-[#5C1428]/90 font-light leading-relaxed max-w-xs drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
+                We warmly invite you to celebrate our wedding amidst the elegance of Ajmer Bagh, where every corner will be filled with love and laughter.
+              </p>
+            </div>
+
+            {/* Google Maps Button */}
+            <div className="mt-6">
+              <a
+                href="https://maps.app.goo.gl/dd96LegbN69FmPDH6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#7A2035] text-[#FAF6F0] text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 hover:bg-[#5C1428] shadow-lg active:scale-95"
+              >
+                <span>📍</span> Open in Google Maps
+              </a>
+            </div>
+
           </div>
-        </div>
-      </div>
-    </section>
+        </FadeUp>
+      </section>
+    </div>
   );
 }
